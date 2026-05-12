@@ -1,0 +1,320 @@
+// Version: 1.0.0
+type Client__1027799474 =
+  {
+    address : Text;
+    city : Text;
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : Id__389469852;
+    mobile : Text;
+    name : Text;
+    notes : Text;
+    photoUrl : Text;
+    updatedAt : Timestamp__301639476;
+    venueAddress : Text;
+    venueName : Text;
+    whatsapp : Text
+  };
+type CustomProgram__539084511 =
+  {date : Text; name : Text; notes : Text; time : Text};
+type CustomTemplate__34601977 =
+  {
+    category : Text;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : Text;
+    isDefault : Bool;
+    name : Text;
+    notes : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DeliveryHistoryEntry__898169303 =
+  {
+    assignedEditor : Text;
+    changedBy : Text;
+    completedAt : Timestamp__301639476;
+    notes : Text;
+    stage : Text
+  };
+type Equipment__539966292 =
+  {
+    battery : Bool;
+    camera : Bool;
+    drone : Bool;
+    gimbal : Bool;
+    lens : Bool;
+    lights : Bool;
+    tripod : Bool
+  };
+type Expense__255157979 =
+  {
+    amount : Float;
+    category : Text;
+    clientId : Text;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    id : Id__389469852;
+    invoiceId : Text;
+    notes : Text;
+    title : Text
+  };
+type Id__389469852 = Text;
+type Installment__329727526 =
+  {
+    amount : Float;
+    dueDate : Text;
+    id : Text;
+    linkedPaymentId : ?Text;
+    paid : Bool;
+    status : Text;
+    title : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InvoiceService__78941690 =
+  {
+    category : Text;
+    notes : Text;
+    pricingType : Text;
+    quantity : Float;
+    rate : Float;
+    serviceId : Text;
+    serviceName : Text;
+    total : Float
+  };
+type Invoice__785106573 =
+  {
+    address : Text;
+    advanceReceived : Float;
+    alternatePhone : Text;
+    city : Text;
+    clientId : Text;
+    clientName : Text;
+    clientPhoto : Text;
+    createdAt : Timestamp__301639476;
+    customPrograms : [CustomProgram__539084511];
+    dealAmount : Float;
+    deliveryDueDate : Text;
+    deliveryEditorId : Text;
+    deliveryHistory : [DeliveryHistoryEntry__898169303];
+    deliveryNotes : Text;
+    deliveryStage : Text;
+    discount : Float;
+    eventEndDate : Text;
+    eventStartDate : Text;
+    eventType : Text;
+    gstEnabled : Bool;
+    id : Id__389469852;
+    installments : [Installment__329727526];
+    invoiceNumber : Text;
+    notes : Text;
+    packageExtraCharges : [PackageExtraCharge__247008134];
+    packageId : ?Text;
+    packageName : ?Text;
+    paymentHistory : [PaymentRecord__1044270815];
+    services : [InvoiceService__78941690];
+    status : Text;
+    teamMemberIds : [Text];
+    terms : Text;
+    updatedAt : Timestamp__301639476;
+    venueAddress : Text;
+    venueName : Text;
+    weddingPrograms : [WeddingProgram__45185717];
+    whatsapp : Text
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Notification__766161334 =
+  {
+    clientId : Text;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    invoiceId : Text;
+    isRead : Bool;
+    message : Text;
+    notificationType : Text;
+    title : Text
+  };
+type PackageExtraCharge__247008134 =
+  {
+    actualQuantity : Nat;
+    expectedQuantity : Nat;
+    extraRate : Nat;
+    extraTotal : Nat;
+    serviceName : Text
+  };
+type PackageService__799067688 =
+  {
+    extraChargeRate : Nat;
+    includedQuantity : Nat;
+    isLimited : Bool;
+    pricingType : Text;
+    serviceName : Text
+  };
+type Package__608961851 =
+  {
+    basePrice : Float;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : Id__389469852;
+    name : Text;
+    services : [PackageService__799067688];
+    updatedAt : Timestamp__301639476
+  };
+type PaymentRecord__1044270815 =
+  {
+    amount : Float;
+    date : Text;
+    id : Id__389469852;
+    method : Text;
+    notes : Text;
+    updatedAt : ?Timestamp__301639476;
+    updatedBy : ?Text
+  };
+type Service__934483991 =
+  {
+    basePrice : Float;
+    category : Text;
+    description : Text;
+    id : Id__389469852;
+    isActive : Bool;
+    name : Text;
+    pricingType : Text
+  };
+type StudioProfile__765907559 =
+  {
+    address : Text;
+    email : Text;
+    gstNumber : Text;
+    gstPercentage : Float;
+    invoicePrefix : Text;
+    invoiceStartNumber : Nat;
+    logoUrl : Text;
+    mobile : Text;
+    ownerName : Text;
+    signatureUrl : Text;
+    studioName : Text;
+    upiId : Text
+  };
+type TeamAssignment__640245057 =
+  {
+    clientId : Text;
+    clientName : Text;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    endTime : Text;
+    eventType : Text;
+    id : Id__389469852;
+    invoiceId : Text;
+    location : Text;
+    memberId : Text;
+    memberName : Text;
+    notes : Text;
+    programName : Text;
+    startTime : Text;
+    updatedAt : Timestamp__301639476
+  };
+type TeamMember__16370082 =
+  {
+    availability : Text;
+    cameraName : Text;
+    createdAt : Timestamp__301639476;
+    dayRateWithCamera : Float;
+    dayRateWithoutCamera : Float;
+    email : Text;
+    equipment : Equipment__539966292;
+    equipmentDetails : Text;
+    id : Id__389469852;
+    mobile : Text;
+    name : Text;
+    notes : Text;
+    photoUrl : Text;
+    role : Text;
+    skills : [Text];
+    updatedAt : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type WeddingProgram__45185717 =
+  {
+    date : Text;
+    destination : Text;
+    enabled : Bool;
+    isChecked : Bool;
+    notes : Text;
+    programType : Text;
+    startPoint : Text;
+    time : Text
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable assignmentCounter : {var count : Nat};
+  stable clientCounter : {var count : Nat};
+  stable clients :
+    {
+      var root : Node__46230540<Text, Client__1027799474>;
+      var size : Nat__490723111
+    };
+  stable expenseCounter : {var count : Nat};
+  stable expenses :
+    {
+      var root : Node__46230540<Text, Expense__255157979>;
+      var size : Nat__490723111
+    };
+  stable invoiceCounter : {var count : Nat};
+  stable invoiceSeqMap :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111};
+  stable invoices :
+    {
+      var root : Node__46230540<Text, Invoice__785106573>;
+      var size : Nat__490723111
+    };
+  stable notifCounter : {var count : Nat};
+  stable notifications :
+    {
+      var root : Node__46230540<Text, Notification__766161334>;
+      var size : Nat__490723111
+    };
+  stable packageCounter : {var count : Nat};
+  stable packages :
+    {
+      var root : Node__46230540<Text, Package__608961851>;
+      var size : Nat__490723111
+    };
+  stable serviceCounter : {var count : Nat};
+  stable services :
+    {
+      var root : Node__46230540<Text, Service__934483991>;
+      var size : Nat__490723111
+    };
+  stable studioProfileState : {var profile : ?StudioProfile__765907559};
+  stable teamAssignments :
+    {
+      var root : Node__46230540<Text, TeamAssignment__640245057>;
+      var size : Nat__490723111
+    };
+  stable teamCounter : {var count : Nat};
+  stable teamMembers :
+    {
+      var root : Node__46230540<Text, TeamMember__16370082>;
+      var size : Nat__490723111
+    };
+  stable templateCounter : {var count : Nat};
+  stable templates :
+    {
+      var root : Node__46230540<Text, CustomTemplate__34601977>;
+      var size : Nat__490723111
+    }
+};

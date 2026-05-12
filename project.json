@@ -1,0 +1,27 @@
+{
+  "overview": "Photography Invoice Studio is a comprehensive ERP application for professional photography studios. It manages clients, invoices, payments, team assignments, packages, expenses, delivery tracking, calendar bookings, reports, and WhatsApp reminders — all in one premium studio management platform.",
+  "features": [
+    "Professional package system with auto extra charge calculation",
+    "Team assignments with date, program, and timing tracking",
+    "Automatic payment schedule generation with smart installment rules",
+    "A4 PDF invoice download and WhatsApp PDF sharing",
+    "Client auto-creation from invoice with full profile history",
+    "Expense module with analytics and invoice linking",
+    "Delivery tracker with timestamped stage history",
+    "Calendar with detailed event view showing team and programs",
+    "Dark mode with Black+Gold luxury theme",
+    "GST ON/OFF toggle for all invoice calculations"
+  ],
+  "category": "productivity",
+  "tags": [
+    "photography",
+    "invoice",
+    "erp",
+    "studio",
+    "business",
+    "payments",
+    "team-management",
+    "pdf-export"
+  ],
+  "last_updated": "2026-05-12T11:34:04.333Z"
+}

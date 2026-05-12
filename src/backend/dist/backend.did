@@ -1,0 +1,639 @@
+type WeddingProgram = 
+ record {
+   date: text;
+   destination: text;
+   enabled: bool;
+   isChecked: bool;
+   notes: text;
+   programType: text;
+   startPoint: text;
+   time: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UpdateTeamMemberRequest = 
+ record {
+   availability: text;
+   cameraName: text;
+   dayRateWithCamera: float64;
+   dayRateWithoutCamera: float64;
+   email: text;
+   equipment: Equipment;
+   equipmentDetails: text;
+   id: Id;
+   mobile: text;
+   name: text;
+   notes: text;
+   photoUrl: text;
+   role: text;
+   skills: vec text;
+ };
+type UpdateTeamAssignmentRequest = 
+ record {
+   clientId: text;
+   clientName: text;
+   date: text;
+   endTime: text;
+   eventType: text;
+   id: Id;
+   invoiceId: text;
+   location: text;
+   memberId: text;
+   memberName: text;
+   notes: text;
+   programName: text;
+   startTime: text;
+ };
+type UpdateServiceRequest = 
+ record {
+   basePrice: float64;
+   category: text;
+   description: text;
+   id: Id;
+   isActive: bool;
+   name: text;
+   pricingType: text;
+ };
+type UpdatePaymentRequest = 
+ record {
+   amount: float64;
+   date: text;
+   invoiceId: Id;
+   method: text;
+   notes: text;
+   paymentId: text;
+ };
+type UpdatePackageRequest = 
+ record {
+   basePrice: float64;
+   description: text;
+   id: Id;
+   name: text;
+   services: vec PackageService;
+ };
+type UpdateInvoiceRequest = 
+ record {
+   address: text;
+   advanceReceived: float64;
+   alternatePhone: text;
+   city: text;
+   clientId: text;
+   clientName: text;
+   clientPhoto: text;
+   customPrograms: vec CustomProgram;
+   dealAmount: float64;
+   deliveryDueDate: text;
+   deliveryEditorId: text;
+   deliveryNotes: text;
+   deliveryStage: text;
+   discount: float64;
+   eventEndDate: text;
+   eventStartDate: text;
+   eventType: text;
+   gstEnabled: bool;
+   id: Id;
+   notes: text;
+   packageExtraCharges: vec PackageExtraCharge;
+   packageId: opt text;
+   packageName: opt text;
+   services: vec InvoiceService;
+   status: text;
+   teamMemberIds: vec text;
+   terms: text;
+   venueAddress: text;
+   venueName: text;
+   weddingPrograms: vec WeddingProgram;
+   whatsapp: text;
+ };
+type UpdateExpenseRequest = 
+ record {
+   amount: float64;
+   category: text;
+   clientId: text;
+   date: text;
+   id: Id;
+   invoiceId: text;
+   notes: text;
+   title: text;
+ };
+type UpdateDeliveryStageRequest = 
+ record {
+   changedBy: text;
+   dueDate: text;
+   editorId: text;
+   invoiceId: Id;
+   notes: text;
+   stage: text;
+ };
+type UpdateClientRequest = 
+ record {
+   address: text;
+   city: text;
+   email: text;
+   id: Id;
+   mobile: text;
+   name: text;
+   notes: text;
+   photoUrl: text;
+   venueAddress: text;
+   venueName: text;
+   whatsapp: text;
+ };
+type Timestamp = int;
+type TeamMember = 
+ record {
+   availability: text;
+   cameraName: text;
+   createdAt: Timestamp;
+   dayRateWithCamera: float64;
+   dayRateWithoutCamera: float64;
+   email: text;
+   equipment: Equipment;
+   equipmentDetails: text;
+   id: Id;
+   mobile: text;
+   name: text;
+   notes: text;
+   photoUrl: text;
+   role: text;
+   skills: vec text;
+   updatedAt: Timestamp;
+ };
+type TeamAssignment = 
+ record {
+   clientId: text;
+   clientName: text;
+   createdAt: Timestamp;
+   date: text;
+   endTime: text;
+   eventType: text;
+   id: Id;
+   invoiceId: text;
+   location: text;
+   memberId: text;
+   memberName: text;
+   notes: text;
+   programName: text;
+   startTime: text;
+   updatedAt: Timestamp;
+ };
+type StudioProfile = 
+ record {
+   address: text;
+   email: text;
+   gstNumber: text;
+   gstPercentage: float64;
+   invoicePrefix: text;
+   invoiceStartNumber: nat;
+   logoUrl: text;
+   mobile: text;
+   ownerName: text;
+   signatureUrl: text;
+   studioName: text;
+   upiId: text;
+ };
+type Service = 
+ record {
+   basePrice: float64;
+   category: text;
+   description: text;
+   id: Id;
+   isActive: bool;
+   name: text;
+   pricingType: text;
+ };
+type Result_9 = 
+ variant {
+   err: text;
+   ok: vec PackageExtraCharge;
+ };
+type Result_8 = 
+ variant {
+   err: text;
+   ok: CustomTemplate;
+ };
+type Result_7 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result_6 = 
+ variant {
+   err: text;
+   ok: Client;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: Expense;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: Package;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: Invoice;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: Service;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: TeamAssignment;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: TeamMember;
+ };
+type PaymentRecord = 
+ record {
+   amount: float64;
+   date: text;
+   id: Id;
+   method: text;
+   notes: text;
+   updatedAt: opt Timestamp;
+   updatedBy: opt text;
+ };
+type PackageService = 
+ record {
+   extraChargeRate: nat;
+   includedQuantity: nat;
+   isLimited: bool;
+   pricingType: text;
+   serviceName: text;
+ };
+type PackageExtraCharge = 
+ record {
+   actualQuantity: nat;
+   expectedQuantity: nat;
+   extraRate: nat;
+   extraTotal: nat;
+   serviceName: text;
+ };
+type Package = 
+ record {
+   basePrice: float64;
+   createdAt: Timestamp;
+   description: text;
+   id: Id;
+   name: text;
+   services: vec PackageService;
+   updatedAt: Timestamp;
+ };
+type Notification = 
+ record {
+   clientId: text;
+   createdAt: Timestamp;
+   id: Id;
+   invoiceId: text;
+   isRead: bool;
+   message: text;
+   notificationType: text;
+   title: text;
+ };
+type InvoiceSummary = 
+ record {
+   balanceDue: float64;
+   clientName: text;
+   createdAt: Timestamp;
+   dealAmount: float64;
+   deliveryStage: text;
+   eventType: text;
+   id: Id;
+   invoiceNumber: text;
+   status: text;
+ };
+type InvoiceService = 
+ record {
+   category: text;
+   notes: text;
+   pricingType: text;
+   quantity: float64;
+   rate: float64;
+   serviceId: text;
+   serviceName: text;
+   total: float64;
+ };
+type Invoice = 
+ record {
+   address: text;
+   advanceReceived: float64;
+   alternatePhone: text;
+   city: text;
+   clientId: text;
+   clientName: text;
+   clientPhoto: text;
+   createdAt: Timestamp;
+   customPrograms: vec CustomProgram;
+   dealAmount: float64;
+   deliveryDueDate: text;
+   deliveryEditorId: text;
+   deliveryHistory: vec DeliveryHistoryEntry;
+   deliveryNotes: text;
+   deliveryStage: text;
+   discount: float64;
+   eventEndDate: text;
+   eventStartDate: text;
+   eventType: text;
+   gstEnabled: bool;
+   id: Id;
+   installments: vec Installment;
+   invoiceNumber: text;
+   notes: text;
+   packageExtraCharges: vec PackageExtraCharge;
+   packageId: opt text;
+   packageName: opt text;
+   paymentHistory: vec PaymentRecord;
+   services: vec InvoiceService;
+   status: text;
+   teamMemberIds: vec text;
+   terms: text;
+   updatedAt: Timestamp;
+   venueAddress: text;
+   venueName: text;
+   weddingPrograms: vec WeddingProgram;
+   whatsapp: text;
+ };
+type Installment = 
+ record {
+   amount: float64;
+   dueDate: text;
+   id: text;
+   linkedPaymentId: opt text;
+   paid: bool;
+   status: text;
+   title: text;
+ };
+type Id = text;
+type GenerateInstallmentsRequest = 
+ record {
+   eventStartDate: text;
+   invoiceId: Id;
+ };
+type Expense = 
+ record {
+   amount: float64;
+   category: text;
+   clientId: text;
+   createdAt: Timestamp;
+   date: text;
+   id: Id;
+   invoiceId: text;
+   notes: text;
+   title: text;
+ };
+type Equipment = 
+ record {
+   battery: bool;
+   camera: bool;
+   drone: bool;
+   gimbal: bool;
+   lens: bool;
+   lights: bool;
+   tripod: bool;
+ };
+type DeliveryHistoryEntry = 
+ record {
+   assignedEditor: text;
+   changedBy: text;
+   completedAt: Timestamp;
+   notes: text;
+   stage: text;
+ };
+type DeletePaymentRequest = 
+ record {
+   invoiceId: Id;
+   paymentId: text;
+ };
+type DashboardStats = 
+ record {
+   monthlyProfit: float64;
+   pendingDeliveries: nat;
+   pendingPayments: float64;
+   recentInvoices: vec InvoiceSummary;
+   teamAvailableCount: nat;
+   totalRevenue: float64;
+   upcomingShoots: nat;
+ };
+type CustomTemplate = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   id: text;
+   isDefault: bool;
+   name: text;
+   notes: text;
+ };
+type CustomProgram = 
+ record {
+   date: text;
+   name: text;
+   notes: text;
+   time: text;
+ };
+type CreateTemplateRequest = 
+ record {
+   category: text;
+   name: text;
+   notes: text;
+ };
+type CreateTeamMemberRequest = 
+ record {
+   availability: text;
+   cameraName: text;
+   dayRateWithCamera: float64;
+   dayRateWithoutCamera: float64;
+   email: text;
+   equipment: Equipment;
+   equipmentDetails: text;
+   mobile: text;
+   name: text;
+   notes: text;
+   photoUrl: text;
+   role: text;
+   skills: vec text;
+ };
+type CreateTeamAssignmentRequest = 
+ record {
+   clientId: text;
+   clientName: text;
+   date: text;
+   endTime: text;
+   eventType: text;
+   invoiceId: text;
+   location: text;
+   memberId: text;
+   memberName: text;
+   notes: text;
+   programName: text;
+   startTime: text;
+ };
+type CreateServiceRequest = 
+ record {
+   basePrice: float64;
+   category: text;
+   description: text;
+   isActive: bool;
+   name: text;
+   pricingType: text;
+ };
+type CreatePackageRequest = 
+ record {
+   basePrice: float64;
+   description: text;
+   name: text;
+   services: vec PackageService;
+ };
+type CreateInvoiceRequest = 
+ record {
+   address: text;
+   advanceReceived: float64;
+   alternatePhone: text;
+   city: text;
+   clientId: text;
+   clientName: text;
+   clientPhoto: text;
+   customPrograms: vec CustomProgram;
+   dealAmount: float64;
+   discount: float64;
+   eventEndDate: text;
+   eventStartDate: text;
+   eventType: text;
+   gstEnabled: bool;
+   notes: text;
+   packageExtraCharges: vec PackageExtraCharge;
+   packageId: opt text;
+   packageName: opt text;
+   services: vec InvoiceService;
+   teamMemberIds: vec text;
+   terms: text;
+   venueAddress: text;
+   venueName: text;
+   weddingPrograms: vec WeddingProgram;
+   whatsapp: text;
+ };
+type CreateExpenseRequest = 
+ record {
+   amount: float64;
+   category: text;
+   clientId: text;
+   date: text;
+   invoiceId: text;
+   notes: text;
+   title: text;
+ };
+type CreateClientRequest = 
+ record {
+   address: text;
+   city: text;
+   email: text;
+   mobile: text;
+   name: text;
+   notes: text;
+   photoUrl: text;
+   venueAddress: text;
+   venueName: text;
+   whatsapp: text;
+ };
+type Client = 
+ record {
+   address: text;
+   city: text;
+   createdAt: Timestamp;
+   email: text;
+   id: Id;
+   mobile: text;
+   name: text;
+   notes: text;
+   photoUrl: text;
+   updatedAt: Timestamp;
+   venueAddress: text;
+   venueName: text;
+   whatsapp: text;
+ };
+type AddPaymentRequest = 
+ record {
+   invoiceId: Id;
+   payment: PaymentRecord;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addPayment: (req: AddPaymentRequest) -> (Result_3);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  computePackageExtraCharges: (packageId: text, actualQuantities:
+   vec record {
+         text;
+         nat;
+       }) -> (Result_9) query;
+  createClient: (req: CreateClientRequest) -> (Result_6);
+  createExpense: (req: CreateExpenseRequest) -> (Result_5);
+  createInvoice: (req: CreateInvoiceRequest) -> (Result_3);
+  createPackage: (req: CreatePackageRequest) -> (Result_4);
+  createService: (req: CreateServiceRequest) -> (Result_2);
+  createTeamAssignment: (req: CreateTeamAssignmentRequest) -> (Result_1);
+  createTeamMember: (req: CreateTeamMemberRequest) -> (Result);
+  createTemplate: (req: CreateTemplateRequest) -> (Result_8);
+  deleteClient: (id: text) -> (Result_7);
+  deleteExpense: (id: text) -> (Result_7);
+  deleteInvoice: (id: text) -> (Result_7);
+  deletePackage: (id: text) -> (Result_7);
+  deletePayment: (req: DeletePaymentRequest) -> (Result_3);
+  deleteService: (id: text) -> (Result_7);
+  deleteTeamAssignment: (id: text) -> (Result_7);
+  deleteTeamMember: (id: text) -> (Result_7);
+  deleteTemplate: (id: text) -> (Result_7);
+  generateInstallments: (req: GenerateInstallmentsRequest) -> (Result_3);
+  generateNotifications: () -> (nat);
+  getAllClients: () -> (vec Client) query;
+  getAllExpenses: () -> (vec Expense) query;
+  getAllInvoices: () -> (vec Invoice) query;
+  getAllPackages: () -> (vec Package) query;
+  getAllServices: () -> (vec Service) query;
+  getAllTeamAssignments: () -> (vec TeamAssignment) query;
+  getAllTeamMembers: () -> (vec TeamMember) query;
+  getAllTemplates: () -> (vec CustomTemplate) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getClient: (id: text) -> (opt Client) query;
+  getDashboardStats: () -> (DashboardStats) query;
+  getExpense: (id: text) -> (opt Expense) query;
+  getExpensesByClient: (clientId: text) -> (vec Expense) query;
+  getInvoice: (id: text) -> (opt Invoice) query;
+  getInvoicesByClient: (clientId: text) -> (vec Invoice) query;
+  getNextInvoiceNumber: () -> (text) query;
+  getNotifications: () -> (vec Notification) query;
+  getPackage: (id: text) -> (opt Package) query;
+  getService: (id: text) -> (opt Service) query;
+  getStudioProfile: () -> (opt StudioProfile) query;
+  getTeamAssignment: (id: text) -> (opt TeamAssignment) query;
+  getTeamAssignmentsByDate: (date: text) -> (vec TeamAssignment) query;
+  getTeamAssignmentsByInvoice: (invoiceId: text) ->
+   (vec TeamAssignment) query;
+  getTeamAssignmentsByMember: (memberId: text) -> (vec TeamAssignment) query;
+  getTeamMember: (id: text) -> (opt TeamMember) query;
+  isCallerAdmin: () -> (bool) query;
+  markNotificationRead: (id: text) -> (Result_7);
+  saveStudioProfile: (profile: StudioProfile) -> (Result_7);
+  seedDefaultServices: () -> (Result_7);
+  updateClient: (req: UpdateClientRequest) -> (Result_6);
+  updateDeliveryStage: (req: UpdateDeliveryStageRequest) -> (Result_3);
+  updateExpense: (req: UpdateExpenseRequest) -> (Result_5);
+  updateInvoice: (req: UpdateInvoiceRequest) -> (Result_3);
+  updatePackage: (req: UpdatePackageRequest) -> (Result_4);
+  updatePayment: (req: UpdatePaymentRequest) -> (Result_3);
+  updateService: (req: UpdateServiceRequest) -> (Result_2);
+  updateTeamAssignment: (req: UpdateTeamAssignmentRequest) -> (Result_1);
+  updateTeamMember: (req: UpdateTeamMemberRequest) -> (Result);
+}
