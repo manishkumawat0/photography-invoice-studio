@@ -5,11 +5,13 @@ import { useEffect, useRef } from "react";
 
 export default function SplashPage() {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isHydrated: isAuthHydrated } = useAuth();
   const isSetupComplete = useStudioStore((s) => s.isSetupComplete);
+  const isStudioHydrated = useStudioStore((s) => s.isHydrated);
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isAuthHydrated || !isStudioHydrated) return;
     const timer = setTimeout(() => {
       if (!isAuthenticated) {
         navigate({ to: "/login" });
@@ -20,7 +22,13 @@ export default function SplashPage() {
       }
     }, 2500);
     return () => clearTimeout(timer);
-  }, [isAuthenticated, isSetupComplete, navigate]);
+  }, [
+    isAuthenticated,
+    isSetupComplete,
+    isAuthHydrated,
+    isStudioHydrated,
+    navigate,
+  ]);
 
   return (
     <div

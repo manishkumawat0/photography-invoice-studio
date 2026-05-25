@@ -192,10 +192,6 @@ export default function SetupPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateStep(step)) return;
-    if (!actor) {
-      toast.error("Not connected. Please wait.");
-      return;
-    }
 
     setSaving(true);
     try {
@@ -214,16 +210,24 @@ export default function SetupPage() {
         gstPercentage: Number(form.gstPercentage),
       };
 
-      const result = await actor.saveStudioProfile(profile);
-      if (result.__kind__ === "ok") {
+      if (actor) {
+        const result = await actor.saveStudioProfile(profile);
+        if (result.__kind__ === "ok") {
+          setProfile(profile);
+          if (!isUpdating) await actor.seedDefaultServices();
+          toast.success(
+            isUpdating ? "Studio updated!" : "Studio setup complete!",
+          );
+          navigate({ to: "/dashboard" });
+        } else {
+          toast.error(result.err);
+        }
+      } else {
         setProfile(profile);
-        if (!isUpdating) await actor.seedDefaultServices();
         toast.success(
           isUpdating ? "Studio updated!" : "Studio setup complete!",
         );
         navigate({ to: "/dashboard" });
-      } else {
-        toast.error(result.err);
       }
     } catch {
       toast.error("Setup failed. Please try again.");

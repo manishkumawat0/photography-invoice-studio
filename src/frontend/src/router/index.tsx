@@ -30,13 +30,12 @@ import {
 // ---- Guards ----
 
 function ProtectedOutlet() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isHydrated: isAuthHydrated } = useAuth();
   const isSetupComplete = useStudioStore((s) => s.isSetupComplete);
-  const isHydrated = useStudioStore((s) => s.isHydrated);
+  const isStudioHydrated = useStudioStore((s) => s.isHydrated);
 
   try {
-    // Wait for Zustand persist rehydration
-    if (!isHydrated) return null;
+    if (!isAuthHydrated || !isStudioHydrated) return null;
     if (!isAuthenticated) return <Navigate to="/login" />;
     if (!isSetupComplete && window.location.pathname !== "/setup") {
       return <Navigate to="/setup" />;
