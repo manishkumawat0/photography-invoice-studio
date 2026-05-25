@@ -15,9 +15,11 @@ interface AuthState {
   user: AuthUser | null;
   isLoggingIn: boolean;
   error: string | null;
+  isHydrated: boolean;
   login: (email: string, password: string) => Promise<boolean>;
   logout: () => void;
   clearError: () => void;
+  setHydrated: (value: boolean) => void;
 }
 
 const useAuthStore = create<AuthState>()(
@@ -27,6 +29,7 @@ const useAuthStore = create<AuthState>()(
       user: null,
       isLoggingIn: false,
       error: null,
+      isHydrated: false,
 
       login: async (email: string, password: string) => {
         set({ isLoggingIn: true, error: null });
@@ -58,14 +61,17 @@ const useAuthStore = create<AuthState>()(
       },
 
       clearError: () => set({ error: null }),
+      setHydrated: (value) => set({ isHydrated: value }),
     }),
     {
       name: "studio_auth",
-      // Only persist auth status and user — not transient state
       partialize: (state) => ({
         isAuthenticated: state.isAuthenticated,
         user: state.user,
       }),
+      onRehydrateStorage: () => (state) => {
+        if (state) state.setHydrated(true);
+      },
     },
   ),
 );

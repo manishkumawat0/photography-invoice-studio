@@ -28,6 +28,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const auth = useAuth();
   const isSetupComplete = useStudioStore((s) => s.isSetupComplete);
+  const isStudioHydrated = useStudioStore((s) => s.isHydrated);
 
   const [email, setEmail] = useState("admin@studio.com");
   const [password, setPassword] = useState("");
@@ -35,10 +36,17 @@ export default function LoginPage() {
   const [showForgot, setShowForgot] = useState(false);
 
   useEffect(() => {
+    if (!auth.isHydrated || !isStudioHydrated) return;
     if (auth.isAuthenticated) {
       navigate({ to: isSetupComplete ? "/dashboard" : "/setup" });
     }
-  }, [auth.isAuthenticated, isSetupComplete, navigate]);
+  }, [
+    auth.isAuthenticated,
+    auth.isHydrated,
+    isSetupComplete,
+    isStudioHydrated,
+    navigate,
+  ]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
